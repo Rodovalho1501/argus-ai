@@ -1,5 +1,5 @@
-import { api } from '../api.js';
-import { errorBox, esc, icons } from '../ui.js';
+import { api, isDemo } from '../api.js';
+import { confirmDialog, errorBox, esc, icons, toast } from '../ui.js';
 
 const ROLE = {
   usuario: { label: 'Usuário', text: 'Envia agentes para revisão e usa os agentes liberados.' },
@@ -20,11 +20,36 @@ export async function renderLogin(root, { onLogin }) {
         <h1>Entrar no ambiente</h1>
         <p class="lead">Escolha um perfil de demonstração para continuar.</p>
         <div id="login-users">${'<div class="loading"><span class="spinner"></span>Carregando perfis…</div>'}</div>
+        ${
+          isDemo
+            ? `<div class="demo-note">
+                 <p><strong>Versão de demonstração online.</strong> Tudo o que você fizer fica salvo apenas neste navegador.</p>
+                 <button class="link-btn" id="reset-demo">Restaurar dados de demonstração</button>
+               </div>`
+            : ''
+        }
       </section>
       <p class="login-foot">ARGUS · Governança de agentes de inteligência artificial</p>
     </div>`;
 
   const list = root.querySelector('#login-users');
+
+  root.querySelector('#reset-demo')?.addEventListener('click', async () => {
+    const ok = await confirmDialog({
+      title: 'Restaurar dados de demonstração',
+      message: 'Apaga os agentes, revisões e modelos criados neste navegador e volta aos dados iniciais.',
+      confirmLabel: 'Restaurar',
+      danger: true,
+    });
+    if (!ok) return;
+    try {
+      await api.resetDemo();
+      toast('Dados de demonstração restaurados.');
+    } catch (error) {
+      toast(error.message, 'danger');
+    }
+  });
+
   try {
     const users = await api.users();
     list.innerHTML = ['usuario', 'revisor']

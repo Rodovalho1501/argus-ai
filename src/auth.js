@@ -1,5 +1,3 @@
-import { forbidden, unauthorized } from './errors.js';
-
 export const SESSION_COOKIE = 'argus_sid';
 
 function parseCookies(header = '') {
@@ -36,15 +34,5 @@ export function sessionMiddleware(sessions) {
       }
     }
     next();
-  };
-}
-
-export function requireAuth(req, _res, next) {
-  next(req.user ? undefined : unauthorized());
-}
-
-export function requireRole(role) {
-  return (req, _res, next) => {
-    next(req.user?.role === role ? undefined : forbidden('Apenas revisores podem realizar esta ação.'));
   };
 }

@@ -3,11 +3,13 @@ import { fileURLToPath } from 'node:url';
 import { sessionMiddleware } from './auth.js';
 import { apiRouter } from './routes.js';
 import { createServices } from './services/index.js';
+import { createSessionService } from './sessions.js';
 
 const publicDir = fileURLToPath(new URL('../public', import.meta.url));
 
 export function createApp(db) {
   const services = createServices(db);
+  const sessions = createSessionService(db);
   const app = express();
 
   app.disable('x-powered-by');
@@ -17,8 +19,8 @@ export function createApp(db) {
     next();
   });
   app.use(express.json({ limit: '256kb' }));
-  app.use(sessionMiddleware(services.sessions));
-  app.use('/api', apiRouter(services));
+  app.use(sessionMiddleware(sessions));
+  app.use('/api', apiRouter(services, sessions));
   app.use(express.static(publicDir, { extensions: ['html'] }));
 
   // eslint-disable-next-line no-unused-vars

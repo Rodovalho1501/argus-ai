@@ -12,6 +12,8 @@ ressalvas definidas pelo revisor.
 📘 **Manual em PDF:** [docs/Manual-ARGUS.pdf](docs/Manual-ARGUS.pdf) — como acessar, usar (com prints de todas as telas) e rodar no seu computador.
 Resumo em texto: [COMO_TESTAR.md](COMO_TESTAR.md).
 
+🛠️ **Documento técnico (Word):** [docs/Documento-Tecnico-ARGUS.docx](docs/Documento-Tecnico-ARGUS.docx) — arquitetura, tecnologias, dados, API, segurança e decisões de projeto.
+
 ## Funcionalidades
 
 **Usuário**

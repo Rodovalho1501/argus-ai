@@ -7,7 +7,10 @@ ressalvas definidas pelo revisor.
 
 > Projeto acadêmico · Engenharia de Software
 
-📘 **Quer testar?** Siga o [manual passo a passo (COMO_TESTAR.md)](COMO_TESTAR.md) — instalação, roteiro de teste e solução de problemas.
+🌐 **Teste online, sem instalar nada:** https://rodovalho1501.github.io/argus-ai/
+
+📘 **Manual em PDF:** [docs/Manual-ARGUS.pdf](docs/Manual-ARGUS.pdf) — como acessar, usar (com prints de todas as telas) e rodar no seu computador.
+Resumo em texto: [COMO_TESTAR.md](COMO_TESTAR.md).
 
 ## Funcionalidades
 
@@ -43,6 +46,7 @@ ressalvas definidas pelo revisor.
 - **Backend:** Node.js 22.13+ · Express 5 · SQLite nativo (`node:sqlite`) — sem ORM e sem dependências nativas.
 - **Frontend:** HTML, CSS e JavaScript (ES Modules) sem etapa de build — SPA com roteamento por hash.
 - **Testes:** `node:test` com testes de integração da API (13 cenários).
+- **Versão online:** GitHub Pages. As mesmas regras de negócio (`src/services` + `src/api.js`) rodam no navegador com SQLite em WebAssembly ([sql.js](https://sql.js.org)); o build é feito por `npm run build:pages` e publicado automaticamente pelo GitHub Actions a cada push na `main`. Na versão online, os dados ficam salvos no navegador de cada visitante.
 
 ## Como rodar
 

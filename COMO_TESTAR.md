@@ -1,6 +1,9 @@
 # Manual: como baixar e testar o ARGUS
 
-Este guia é para quem nunca rodou um projeto Node.js. Leva uns 5 minutos.
+> **Só quer ver funcionando?** Abra https://rodovalho1501.github.io/argus-ai/ — não precisa instalar nada.
+> O manual completo em PDF, com prints das telas, está em [docs/Manual-ARGUS.pdf](docs/Manual-ARGUS.pdf).
+
+Este guia é para quem quer rodar o projeto no próprio computador. Leva uns 5 minutos.
 
 ---
 

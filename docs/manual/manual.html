@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Manual do ARGUS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f3f5f0;
+        --line: #dfe5da;
+        --text: #18291f;
+        --text-2: #3c4a42;
+        --muted: #66746b;
+        --green-950: #16342a;
+        --green-800: #1f4d3a;
+        --green-700: #275e46;
+        --green-100: #e4ede0;
+        --green-50: #eef3ea;
+        --lime: #d6eebb;
+        --amber: #96640f;
+        --ok-bg: #e2f0d9;
+        --ok-fg: #2d6a2d;
+        --warn-bg: #fcefd5;
+        --warn-fg: #8c6014;
+        --danger-bg: #fbe3e0;
+        --danger-fg: #b23f37;
+      }
+
+      @page {
+        size: A4;
+        margin: 18mm 17mm 20mm;
+      }
+
+      @page :first {
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body {
+        margin: 0;
+        background: #fff;
+        color: var(--text);
+        font: 10.5pt/1.55 'DM Sans', system-ui, sans-serif;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      a {
+        color: var(--green-700);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      code,
+      .mono {
+        font-family: 'JetBrains Mono', Consolas, monospace;
+        font-size: 9pt;
+      }
+
+      code {
+        padding: 1px 5px;
+        border-radius: 4px;
+        background: var(--green-50);
+        color: var(--green-800);
+      }
+
+      /* ---------- Capa ---------- */
+      .cover {
+        position: relative;
+        height: 297mm;
+        padding: 30mm 22mm 24mm;
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(160deg, #f6f8f2 0%, #e9f0e2 100%);
+        break-after: page;
+        overflow: hidden;
+      }
+
+      .cover::after {
+        content: '';
+        position: absolute;
+        right: -60mm;
+        bottom: -40mm;
+        width: 190mm;
+        height: 190mm;
+        border: 2px solid rgba(31, 77, 58, 0.12);
+        transform: rotate(45deg);
+        border-radius: 24mm;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--green-950);
+      }
+
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 50px;
+        height: 50px;
+        border-radius: 13px;
+        background: var(--lime);
+        color: var(--green-800);
+      }
+
+      .brand-mark svg {
+        width: 25px;
+        height: 25px;
+      }
+
+      .brand-name {
+        font-size: 30pt;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .brand-ai {
+        align-self: flex-start;
+        margin-top: 10px;
+        margin-left: -6px;
+        font-size: 9pt;
+        font-weight: 600;
+        color: var(--green-800);
+      }
+
+      .cover-eyebrow {
+        margin-top: 46mm;
+        font-size: 10pt;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--text-2);
+      }
+
+      .cover h1 {
+        margin-top: 6mm;
+        font-size: 40pt;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        color: var(--green-950);
+      }
+
+      .cover-lead {
+        max-width: 140mm;
+        margin-top: 7mm;
+        font-size: 14pt;
+        color: var(--text-2);
+      }
+
+      .cover-links {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        gap: 4mm;
+        margin-top: 16mm;
+        max-width: 150mm;
+      }
+
+      .cover-link {
+        padding: 5mm 6mm;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+      }
+
+      .cover-link small {
+        display: block;
+        font-size: 8.5pt;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .cover-link a {
+        font-size: 13pt;
+      }
+
+      .cover-foot {
+        position: relative;
+        z-index: 1;
+        margin-top: auto;
+        display: flex;
+        justify-content: space-between;
+        font-size: 9pt;
+        color: var(--muted);
+      }
+
+      /* ---------- Conteúdo ---------- */
+      section {
+        break-before: page;
+      }
+
+      section.flow {
+        break-before: auto;
+        margin-top: 8mm;
+      }
+
+      .eyebrow {
+        font-size: 8.5pt;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      h2 {
+        margin: 2mm 0 5mm;
+        font-size: 22pt;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        color: var(--green-950);
+      }
+
+      h3 {
+        margin: 7mm 0 2.5mm;
+        font-size: 13pt;
+        color: var(--green-950);
+        break-after: avoid;
+      }
+
+      p + p {
+        margin-top: 2.5mm;
+      }
+
+      ul,
+      ol {
+        margin: 2mm 0;
+        padding-left: 6mm;
+      }
+
+      li + li {
+        margin-top: 1.2mm;
+      }
+
+      .lead {
+        font-size: 12pt;
+        color: var(--text-2);
+      }
+
+      figure {
+        margin: 4mm 0 2mm;
+        break-inside: avoid;
+      }
+
+      figure img {
+        display: block;
+        width: 78%;
+        margin: 0 auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        box-shadow: 0 4px 14px rgba(22, 52, 42, 0.08);
+      }
+
+      figcaption {
+        width: 78%;
+        margin: 2mm auto 0;
+        font-size: 8.5pt;
+        color: var(--muted);
+      }
+
+      .box {
+        margin: 4mm 0;
+        padding: 4mm 5mm;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--green-50);
+        break-inside: avoid;
+      }
+
+      .box-warn {
+        background: var(--warn-bg);
+        border-color: #efd9a8;
+      }
+
+      .box strong:first-child {
+        color: var(--green-950);
+      }
+
+      .steps {
+        list-style: none;
+        padding: 0;
+        counter-reset: step;
+      }
+
+      .steps > li {
+        position: relative;
+        padding-left: 10mm;
+        counter-increment: step;
+        break-inside: avoid;
+      }
+
+      .steps > li + li {
+        margin-top: 2.6mm;
+      }
+
+      .steps > li::before {
+        content: counter(step);
+        position: absolute;
+        left: 0;
+        top: 0.2mm;
+        display: grid;
+        place-items: center;
+        width: 6.2mm;
+        height: 6.2mm;
+        border-radius: 50%;
+        background: var(--green-700);
+        color: #fff;
+        font-size: 8.5pt;
+        font-weight: 700;
+      }
+
+      .cmd {
+        display: block;
+        margin: 2mm 0;
+        padding: 3mm 4mm;
+        border-radius: 8px;
+        background: var(--green-950);
+        color: #e7f3df;
+        font: 9.5pt 'JetBrains Mono', Consolas, monospace;
+      }
+
+      table {
+        width: 100%;
+        margin: 3mm 0;
+        border-collapse: collapse;
+        font-size: 9.5pt;
+        break-inside: avoid;
+      }
+
+      th {
+        padding: 2.5mm 3mm;
+        background: var(--bg);
+        color: var(--muted);
+        font-size: 7.5pt;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-align: left;
+        text-transform: uppercase;
+      }
+
+      td {
+        padding: 2.5mm 3mm;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 0.6mm 2.6mm;
+        border-radius: 999px;
+        font-size: 8.5pt;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .ok {
+        background: var(--ok-bg);
+        color: var(--ok-fg);
+      }
+
+      .warn {
+        background: var(--warn-bg);
+        color: var(--warn-fg);
+      }
+
+      .danger {
+        background: var(--danger-bg);
+        color: var(--danger-fg);
+      }
+
+      .ui {
+        padding: 0.3mm 2mm;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        background: #fff;
+        font-weight: 600;
+        white-space: nowrap;
+        color: var(--green-950);
+      }
+
+      .toc {
+        list-style: none;
+        padding: 0;
+        margin-top: 6mm;
+      }
+
+      .toc li {
+        display: flex;
+        gap: 4mm;
+        padding: 1.8mm 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 10.5pt;
+      }
+
+      .toc span {
+        width: 8mm;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .flowchart {
+        display: flex;
+        align-items: stretch;
+        gap: 2.5mm;
+        margin: 5mm 0;
+        break-inside: avoid;
+      }
+
+      .flowchart .node {
+        flex: 1;
+        padding: 3.5mm;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #fff;
+        font-size: 9pt;
+      }
+
+      .flowchart .node strong {
+        display: block;
+        margin-bottom: 1mm;
+        font-size: 10pt;
+        color: var(--green-950);
+      }
+
+      .flowchart .arrow {
+        align-self: center;
+        color: var(--green-700);
+        font-weight: 700;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5mm;
+      }
+
+      .check li {
+        list-style: none;
+        position: relative;
+        padding-left: 6mm;
+      }
+
+      .check {
+        padding-left: 0;
+      }
+
+      .check li::before {
+        content: '☐';
+        position: absolute;
+        left: 0;
+        color: var(--green-700);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===================== CAPA ===================== -->
+    <div class="cover">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24"><path d="M12 3.5 20.5 12 12 20.5 3.5 12z" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 8.6 15.4 12 12 15.4 8.6 12z" fill="currentColor" /></svg>
+        </span>
+        <span class="brand-name">argus</span><span class="brand-ai">AI</span>
+      </div>
+
+      <p class="cover-eyebrow">Manual de uso</p>
+      <h1>Governança de agentes<br />de inteligência artificial</h1>
+      <p class="cover-lead">Como acessar, usar e rodar o ARGUS — do envio de um agente até a liberação para toda a empresa.</p>
+
+      <div class="cover-links">
+        <div class="cover-link">
+          <small>Acesse online (não precisa instalar nada)</small>
+          <a href="https://rodovalho1501.github.io/argus-ai/">rodovalho1501.github.io/argus-ai</a>
+        </div>
+        <div class="cover-link">
+          <small>Código-fonte</small>
+          <a href="https://github.com/Rodovalho1501/argus-ai">github.com/Rodovalho1501/argus-ai</a>
+        </div>
+      </div>
+
+      <div class="cover-foot">
+        <span>Projeto acadêmico · Engenharia de Software</span>
+        <span>Versão 1.0 · Novembro de 2026</span>
+      </div>
+    </div>
+
+    <!-- ===================== SUMÁRIO + VISÃO GERAL ===================== -->
+    <section>
+      <p class="eyebrow">Sumário</p>
+      <h2>O que você vai encontrar</h2>
+      <ol class="toc">
+        <li><span>1</span>O que é o ARGUS</li>
+        <li><span>2</span>Acessar online em 1 minuto</li>
+        <li><span>3</span>Perfis de acesso</li>
+        <li><span>4</span>Usando como usuário</li>
+        <li><span>5</span>Usando como revisor</li>
+        <li><span>6</span>Roteiro rápido de teste</li>
+        <li><span>7</span>Regras do sistema</li>
+        <li><span>8</span>Rodar no seu computador</li>
+        <li><span>9</span>Problemas comuns</li>
+      </ol>
+
+      <section class="flow">
+        <p class="eyebrow">Capítulo 1</p>
+        <h2>O que é o ARGUS</h2>
+        <p class="lead">
+          O ARGUS controla quais agentes de IA podem ser usados na empresa. Um <strong>agente</strong> é um conjunto de instruções
+          (prompt) para um modelo de IA — por exemplo, um “Assistente de RH” que responde dúvidas sobre férias usando o Gemini.
+        </p>
+        <p>
+          Antes de alguém usar um agente, um <strong>revisor</strong> confere se as instruções são seguras (sem dados pessoais,
+          sem decisões sensíveis delegadas à IA etc.). Cada envio vira um <strong>ticket</strong> de revisão.
+        </p>
+
+        <div class="flowchart">
+          <div class="node"><strong>1. Enviar</strong>O usuário cadastra nome, modelo, descrição e instruções.</div>
+          <div class="arrow">→</div>
+          <div class="node"><strong>2. Ticket</strong>Abre-se um ticket e o agente fica <span class="badge warn">Em revisão</span></div>
+          <div class="arrow">→</div>
+          <div class="node"><strong>3. Revisar</strong>O revisor valida ou veta, com justificativa e ressalvas.</div>
+          <div class="arrow">→</div>
+          <div class="node"><strong>4. Resultado</strong><span class="badge ok">✓ Liberado</span> para todos, ou <span class="badge danger">Vetado</span> para ajuste.</div>
+        </div>
+
+        <p>
+          Se o agente for vetado, o autor pode <strong>editar e reenviar</strong> — um novo ticket é aberto. O revisor também pode
+          vetar <strong>sem permitir nova revisão</strong> quando o uso não é aceitável em nenhuma hipótese.
+        </p>
+      </section>
+    </section>
+
+    <!-- ===================== ACESSO ONLINE ===================== -->
+    <section>
+      <p class="eyebrow">Capítulo 2</p>
+      <h2>Acessar online em 1 minuto</h2>
+      <ol class="steps">
+        <li>Abra o link <a href="https://rodovalho1501.github.io/argus-ai/">https://rodovalho1501.github.io/argus-ai/</a> em qualquer navegador (Chrome, Edge, Firefox, Safari) — funciona também no celular.</li>
+        <li>Na tela <strong>Entrar no ambiente</strong>, clique em um dos perfis. Não há senha.</li>
+        <li>Pronto: você já está no sistema. Para trocar de perfil, use <span class="ui">Sair do ambiente</span> no canto inferior esquerdo.</li>
+      </ol>
+
+      <figure>
+        <img src="img/01-login.png" alt="Tela de entrada com os perfis de demonstração" />
+        <figcaption>Figura 1 — Tela de entrada: escolha um perfil de usuário ou de revisor.</figcaption>
+      </figure>
+
+      <div class="box">
+        <strong>Importante sobre a versão online.</strong> Ela roda inteira no seu navegador: tudo o que você fizer fica salvo
+        <em>apenas no seu navegador</em> (outras pessoas não veem suas alterações e você não vê as delas). Para recomeçar do zero,
+        clique em <span class="ui">Restaurar dados de demonstração</span> na tela de entrada.
+      </div>
+    </section>
+
+    <!-- ===================== PERFIS ===================== -->
+    <section>
+      <p class="eyebrow">Capítulo 3</p>
+      <h2>Perfis de acesso</h2>
+      <p>O sistema já vem com quatro pessoas cadastradas para demonstração:</p>
+      <table>
+        <thead>
+          <tr><th>Perfil</th><th>Papel</th><th>O que pode fazer</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Marya Laura Menezes</strong></td><td>Usuário</td><td>Enviar agentes, acompanhar revisões, editar e reenviar vetados, usar agentes liberados.</td></tr>
+          <tr><td><strong>Breno Cardoso Vieira</strong></td><td>Usuário</td><td>O mesmo que a Marya. Tem um agente liberado e um vetado <em>sem nova revisão</em>.</td></tr>
+          <tr><td><strong>Karen Quézia Oliveira</strong></td><td>Revisor</td><td>Tudo o que o usuário faz + validar/vetar agentes e manter o catálogo de modelos.</td></tr>
+          <tr><td><strong>Felipe Jaber Andrade</strong></td><td>Revisor</td><td>O mesmo que a Karen.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>O que significa cada status</h3>
+      <table>
+        <thead><tr><th>Status</th><th>Significado</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge warn">Em revisão</span></td><td>O agente foi enviado e aguarda a decisão de um revisor.</td></tr>
+          <tr><td><span class="badge danger">Vetado</span></td><td>O revisor recusou. Veja o motivo na coluna <em>Resposta da revisão</em>; se permitido, use <span class="ui">Editar e reenviar</span>.</td></tr>
+          <tr><td><span class="badge ok">✓ Liberado</span></td><td>Validado por um revisor. Aparece em <em>Liberados para todos</em>, com as ressalvas de uso.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Partes da tela</h3>
+      <ul>
+        <li><strong>Menu lateral</strong>: <span class="ui">Agentes</span>, <span class="ui">Revisões</span> (só revisores, com o número de pendentes) e <span class="ui">Sites e modelos</span>.</li>
+        <li><strong>Topo</strong>: onde você está (ex.: Workspace / Agentes) e o seu papel (Usuário ou Revisor).</li>
+        <li><strong>Rodapé do menu</strong>: seu nome, e-mail e o botão <span class="ui">Sair do ambiente</span>.</li>
+      </ul>
+    </section>
+
+    <!-- ===================== USUÁRIO ===================== -->
+    <section>
+      <p class="eyebrow">Capítulo 4</p>
+      <h2>Usando como usuário</h2>
+
+      <h3>4.1 Meus agentes</h3>
+      <p>
+        Depois de entrar como <strong>Marya</strong>, a tela <strong>Agentes</strong> mostra a aba <span class="ui">Meus agentes</span>:
+        cada linha traz o agente, o modelo de IA, o status e a <strong>resposta da revisão</strong> — número do ticket, justificativa,
+        ressalvas (em laranja), revisor e data.
+      </p>
+      <figure>
+        <img src="img/02-meus-agentes.png" alt="Lista de agentes da usuária" />
+        <figcaption>Figura 2 — Meus agentes: dois vetados (com o motivo) e um em revisão.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h3 style="margin-top: 0">4.2 Ver detalhes de um agente</h3>
+      <p>Clique em <span class="ui">Ver</span> para abrir o agente completo: modelo, autor, descrição, instruções e o último ticket.</p>
+      <figure>
+        <img src="img/03-ver-agente.png" alt="Detalhes de um agente vetado" />
+        <figcaption>Figura 3 — Detalhes do “Assistente de projetos”, vetado no ticket #5.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h3 style="margin-top: 0">4.3 Enviar um agente novo</h3>
+      <ol class="steps">
+        <li>Clique em <span class="ui">+ Enviar agente</span> (canto superior direito).</li>
+        <li>Preencha <strong>Nome do agente</strong>, escolha o <strong>Modelo de IA</strong> e descreva <strong>o que o agente faz</strong>.</li>
+        <li>Escreva as <strong>Instruções (prompt)</strong> ou clique em <span class="ui">Carregar de um arquivo .md</span> para importar de um arquivo.</li>
+        <li>Clique em <span class="ui">Enviar para revisão</span>. O agente aparece na lista como <span class="badge warn">Em revisão</span>.</li>
+      </ol>
+      <figure>
+        <img src="img/04-enviar-agente.png" alt="Formulário de envio de agente" />
+        <figcaption>Figura 4 — Formulário de envio. Todos os campos com * são obrigatórios.</figcaption>
+      </figure>
+      <div class="box">
+        <strong>Dica.</strong> Só aparecem no campo <em>Modelo de IA</em> os modelos cadastrados pelos revisores em
+        <span class="ui">Sites e modelos</span>.
+      </div>
+    </section>
+
+    <section>
+      <h3 style="margin-top: 0">4.4 Editar e reenviar um agente vetado</h3>
+      <ol class="steps">
+        <li>Na linha do agente vetado, clique em <span class="ui">Editar e reenviar</span>.</li>
+        <li>O motivo do veto aparece em destaque no topo. Corrija o que o revisor pediu — no exemplo, trocar a regra que pedia
+          dados de contato de clientes por <code>Use somente dados internos dos projetos.</code></li>
+        <li>Clique em <span class="ui">Reenviar para revisão</span>. Um novo ticket é aberto (#6) e o status volta a <span class="badge warn">Em revisão</span>.</li>
+      </ol>
+      <figure>
+        <img src="img/05-editar-reenviar.png" alt="Formulário de edição com o motivo do veto" />
+        <figcaption>Figura 5 — Edição com o motivo do veto no topo.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/06-reenviado.png" alt="Agente reenviado com novo ticket" />
+        <figcaption>Figura 6 — Confirmação: “Agente reenviado: um novo ticket foi aberto para revisão.”</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===================== REVISOR ===================== -->
+    <section>
+      <p class="eyebrow">Capítulo 5</p>
+      <h2>Usando como revisor</h2>
+      <p>Saia do ambiente e entre como <strong>Karen Quézia Oliveira</strong>. O menu ganha a opção <span class="ui">Revisões</span>.</p>
+
+      <h3>5.1 Fila de revisões</h3>
+      <p>
+        A aba <span class="ui">Pendentes</span> lista os tickets abertos, do mais antigo para o mais novo. O selo <em>Reenvio</em>
+        indica que o agente já foi revisado antes. A aba <span class="ui">Concluídas</span> mostra o histórico de decisões.
+      </p>
+      <figure>
+        <img src="img/07-fila-revisoes.png" alt="Fila de revisões pendentes" />
+        <figcaption>Figura 7 — Fila de revisões. O número ao lado de “Revisões” no menu mostra quantos tickets aguardam.</figcaption>
+      </figure>
+      <div class="box">
+        <strong>Regra:</strong> um revisor não pode revisar um agente enviado por ele mesmo — no lugar do botão aparece
+        “Enviado por você”.
+      </div>
+    </section>
+
+    <section>
+      <h3 style="margin-top: 0">5.2 Validar um agente</h3>
+      <ol class="steps">
+        <li>Clique em <span class="ui">Revisar</span> no ticket. Leia as instruções e, se for um reenvio, a <em>revisão anterior</em>.</li>
+        <li>Em <strong>Decisão</strong>, escolha <span class="ui">Validar e liberar</span>.</li>
+        <li>Escreva a <strong>Justificativa</strong> (obrigatória) e, se quiser, <strong>Ressalvas</strong> — cuidados que todos verão ao usar o agente.</li>
+        <li>Clique em <span class="ui">Validar agente</span>. O agente passa a <span class="badge ok">✓ Liberado</span>.</li>
+      </ol>
+      <figure>
+        <img src="img/08-revisar-validar.png" alt="Formulário de revisão com a decisão Validar" />
+        <figcaption>Figura 8 — Revisão do ticket #6 com a decisão “Validar e liberar”.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h3 style="margin-top: 0">5.3 Vetar um agente</h3>
+      <p>
+        Escolha <span class="ui">Vetar</span>, explique o motivo na justificativa e oriente o ajuste nas ressalvas. A opção
+        <strong>Permitir que o autor edite e reenvie o agente</strong> vem marcada; desmarque quando o uso não for aceitável em
+        nenhuma hipótese — o autor verá “Sem nova revisão.” e não terá o botão de reenviar.
+      </p>
+      <figure>
+        <img src="img/09-revisar-vetar.png" alt="Formulário de revisão com a decisão Vetar" />
+        <figcaption>Figura 9 — Ao vetar, aparece a opção de permitir ou não um novo envio.</figcaption>
+      </figure>
+
+      <h3>5.4 Agentes liberados para todos</h3>
+      <p>Em <span class="ui">Agentes</span> → <span class="ui">Liberados para todos</span>, qualquer pessoa vê os agentes validados, quem enviou e as ressalvas. <span class="ui">Ver instruções</span> mostra o prompt completo para usar no site do modelo.</p>
+      <figure>
+        <img src="img/10-liberados.png" alt="Lista de agentes liberados" />
+        <figcaption>Figura 10 — Agentes liberados, com as ressalvas definidas na revisão.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h3 style="margin-top: 0">5.5 Sites e modelos</h3>
+      <p>
+        O catálogo define quais modelos de IA podem ser usados e em qual site. Revisores cadastram novos modelos (site, nome e
+        endereço) e podem remover os que ainda não foram usados. Usuários apenas consultam.
+      </p>
+      <figure>
+        <img src="img/11-sites-modelos.png" alt="Catálogo de sites e modelos" />
+        <figcaption>Figura 11 — Visão do revisor: formulário de cadastro e coluna “Agentes” com o uso de cada modelo.</figcaption>
+      </figure>
+
+      <h3>5.6 O resultado para quem enviou</h3>
+      <p>Ao entrar de novo como Marya, o “Assistente de projetos” aparece liberado, com a justificativa e as ressalvas do ticket #6.</p>
+      <figure>
+        <img src="img/12-resultado-usuario.png" alt="Agente liberado na visão da usuária" />
+        <figcaption>Figura 12 — Visão da usuária depois da validação.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===================== ROTEIRO + REGRAS ===================== -->
+    <section>
+      <p class="eyebrow">Capítulo 6</p>
+      <h2>Roteiro rápido de teste</h2>
+      <p>Siga a lista para ver o ciclo completo em cerca de 5 minutos:</p>
+      <ul class="check">
+        <li>Entrar como <strong>Marya</strong> e abrir <span class="ui">Ver</span> no “Assistente de projetos” (vetado no ticket #5).</li>
+        <li>Clicar em <span class="ui">Editar e reenviar</span>, trocar a última linha das instruções por “Use somente dados internos dos projetos.” e reenviar.</li>
+        <li>Conferir que o agente voltou a <em>Em revisão</em> com o ticket #6.</li>
+        <li>Sair e entrar como <strong>Karen</strong>; abrir <span class="ui">Revisões</span>.</li>
+        <li>Revisar o ticket #6: <em>Validar e liberar</em>, com justificativa e ressalva.</li>
+        <li>Abrir <span class="ui">Agentes</span> → <span class="ui">Liberados para todos</span> e ver o agente liberado.</li>
+        <li>Revisar o ticket #2 (Assistente de RH) e <em>vetar</em> desmarcando “Permitir que o autor edite e reenvie”.</li>
+        <li>Sair, entrar como <strong>Marya</strong> e ver o RH com “Sem nova revisão.” (sem botão de reenviar).</li>
+        <li>Entrar como <strong>Breno</strong> e tentar acessar Revisões — a opção nem aparece no menu.</li>
+        <li>Na tela de entrada, usar <span class="ui">Restaurar dados de demonstração</span> para recomeçar.</li>
+      </ul>
+
+      <section class="flow">
+        <p class="eyebrow">Capítulo 7</p>
+        <h2>Regras do sistema</h2>
+        <table>
+          <thead><tr><th>Regra</th><th>Como aparece na tela</th></tr></thead>
+          <tbody>
+            <tr><td>Todo envio ou reenvio abre um ticket novo, guardando uma cópia do que foi enviado.</td><td>Número do ticket na coluna <em>Resposta da revisão</em> e histórico no <span class="ui">Ver</span>.</td></tr>
+            <tr><td>Justificativa é obrigatória em toda decisão; ressalvas são opcionais.</td><td>Mensagem de erro abaixo do campo.</td></tr>
+            <tr><td>Só agentes vetados <em>com reenvio permitido</em> podem ser editados.</td><td>Botão <span class="ui">Editar e reenviar</span> só aparece nesses casos.</td></tr>
+            <tr><td>Revisor não revisa o próprio agente.</td><td>“Enviado por você” na fila.</td></tr>
+            <tr><td>Um ticket só é decidido uma vez.</td><td>Ticket some da fila e vai para <em>Concluídas</em>.</td></tr>
+            <tr><td>Agentes em revisão ou vetados só são vistos pelo autor e pelos revisores.</td><td>Não aparecem para os outros usuários.</td></tr>
+            <tr><td>Só revisores acessam a fila e cadastram/removem modelos.</td><td>Menu e formulário só aparecem para revisores.</td></tr>
+            <tr><td>Modelo já usado por algum agente não pode ser removido.</td><td>“Em uso” no lugar do botão Remover.</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+
+    <!-- ===================== RODAR LOCAL ===================== -->
+    <section>
+      <p class="eyebrow">Capítulo 8</p>
+      <h2>Rodar no seu computador</h2>
+      <p>
+        Opcional — a versão online já basta para testar. Rodando localmente, o sistema usa um <strong>servidor de verdade</strong>
+        (Node.js + Express + banco SQLite), e os dados ficam no arquivo <code>data/argus.db</code>.
+      </p>
+
+      <h3>Passo a passo</h3>
+      <ol class="steps">
+        <li><strong>Instale o Node.js</strong>: baixe a versão <strong>LTS</strong> em <a href="https://nodejs.org">nodejs.org</a> e instale com as opções padrão.
+          Confira no terminal: <span class="cmd">node --version</span>Precisa ser <strong>22.13 ou maior</strong>.</li>
+        <li><strong>Baixe o projeto</strong>: em <a href="https://github.com/Rodovalho1501/argus-ai">github.com/Rodovalho1501/argus-ai</a>, clique em
+          <span class="ui">&lt;&gt; Code</span> → <span class="ui">Download ZIP</span> e extraia. (Com Git: <code>git clone https://github.com/Rodovalho1501/argus-ai.git</code>)</li>
+        <li><strong>Abra o terminal na pasta</strong>: no Windows, abra a pasta extraída, clique na barra de endereço, digite <code>cmd</code> e Enter.
+          No Mac/Linux, botão direito na pasta → <em>Abrir no terminal</em>.</li>
+        <li><strong>Instale as dependências</strong> (só na primeira vez): <span class="cmd">npm install</span></li>
+        <li><strong>Inicie o sistema</strong>: <span class="cmd">npm start</span>Quando aparecer <code>ARGUS rodando em http://localhost:3000</code>, abra esse endereço no navegador.</li>
+      </ol>
+      <div class="box box-warn">
+        <strong>Não feche o terminal</strong> enquanto estiver usando — ele é o servidor. Para parar, aperte <code>Ctrl + C</code>.
+      </div>
+
+      <h3>Outros comandos</h3>
+      <table>
+        <thead><tr><th>Comando</th><th>Para que serve</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">npm run reset</td><td>Apaga o banco local e recria os dados de demonstração (pare o servidor antes).</td></tr>
+          <tr><td class="mono">npm test</td><td>Roda os 13 testes automáticos da API (deve terminar com <code>fail 0</code>).</td></tr>
+          <tr><td class="mono">npm run dev</td><td>Inicia o servidor reiniciando sozinho a cada alteração no código.</td></tr>
+          <tr><td class="mono">npm run build:pages</td><td>Gera a versão estática (a mesma publicada online) na pasta <code>dist/</code>.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===================== PROBLEMAS ===================== -->
+    <section>
+      <p class="eyebrow">Capítulo 9</p>
+      <h2>Problemas comuns</h2>
+      <table>
+        <thead><tr><th style="width: 42%">Problema</th><th>Solução</th></tr></thead>
+        <tbody>
+          <tr><td>A versão online mostra dados diferentes dos de outra pessoa.</td><td>Normal: cada navegador tem a sua própria cópia dos dados de demonstração.</td></tr>
+          <tr><td>Quero voltar a demonstração ao início.</td><td>Na tela de entrada, clique em <span class="ui">Restaurar dados de demonstração</span>. Localmente: <code>npm run reset</code>.</td></tr>
+          <tr><td>A versão online não salva nada (aba anônima).</td><td>Em janelas anônimas o navegador pode bloquear o armazenamento; use uma janela normal.</td></tr>
+          <tr><td><code>'node' não é reconhecido como comando</code></td><td>O Node.js não foi instalado ou o terminal foi aberto antes. Instale e abra um terminal novo.</td></tr>
+          <tr><td><code>No such built-in module: node:sqlite</code></td><td>Node.js antigo. Instale a versão LTS (22.13 ou maior).</td></tr>
+          <tr><td><code>npm error enoent ... package.json</code></td><td>O terminal não está na pasta do projeto. Abra o terminal dentro da pasta extraída.</td></tr>
+          <tr><td><code>EADDRINUSE ... :3000</code></td><td>Porta ocupada. Windows: <code>set PORT=3001 &amp;&amp; npm start</code>; Mac/Linux: <code>PORT=3001 npm start</code>. Depois abra http://localhost:3001.</td></tr>
+          <tr><td>PowerShell diz que a execução de scripts está desabilitada.</td><td>Use o Prompt de Comando (<code>cmd</code>) ou rode <code>npm.cmd install</code> e <code>npm.cmd start</code>.</td></tr>
+          <tr><td>Fontes diferentes das imagens deste manual.</td><td>As fontes vêm da internet; sem conexão o sistema usa uma fonte parecida e funciona igual.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="box" style="margin-top: 8mm">
+        <strong>Para desenvolvedores.</strong> O README do repositório descreve a arquitetura (API REST em Express 5, SQLite nativo,
+        frontend sem etapa de build), a tabela de rotas da API e o modelo de dados. As regras de negócio ficam em
+        <code>src/services</code> e são as mesmas na versão online, que roda o SQLite no navegador via WebAssembly.
+      </div>
+    </section>
+  </body>
+</html>

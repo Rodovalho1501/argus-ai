@@ -85,7 +85,7 @@ function renderShell() {
   root.querySelector('#logout').addEventListener('click', async () => {
     await api.logout().catch(() => {});
     state.user = null;
-    location.hash = '';
+    history.replaceState(null, '', location.pathname + location.search);
     render();
   });
 
@@ -107,6 +107,12 @@ async function refreshPending() {
   }
 }
 
+/** Navega para `hash` renderizando uma única vez (o evento hashchange já chama render). */
+function goTo(hash) {
+  if (location.hash === hash) render();
+  else location.hash = hash;
+}
+
 async function render() {
   const renderId = ++state.renderId;
 
@@ -115,8 +121,7 @@ async function render() {
     renderLogin(root, {
       onLogin(user) {
         state.user = user;
-        location.hash = '#/agentes';
-        render();
+        goTo('#/agentes');
       },
     });
     return;

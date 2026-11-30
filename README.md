@@ -7,6 +7,8 @@ ressalvas definidas pelo revisor.
 
 > Projeto acadêmico · Engenharia de Software
 
+📘 **Quer testar?** Siga o [manual passo a passo (COMO_TESTAR.md)](COMO_TESTAR.md) — instalação, roteiro de teste e solução de problemas.
+
 ## Funcionalidades
 
 **Usuário**
